@@ -5,9 +5,9 @@ using Source.DLaB.Xrm;
 
 ...
 
-var entity = context.CoalesceTargetWithPreEntity<Contact>();
+var currentImage = context.CoalesceTargetWithPreEntity<Contact>();
 var firstName = entity.FirstName; // This will be either the first name from the target if it exists, or the first name from the pre-Image
 ```
 
-Just be aware the `entity` variable in the example above is not the actual target, and updating it's attributes will not directly affect the plugin pipeline and be updated in the database (as is the case for the target in Pre Operation Plugins).
+Just be aware the `currentImage` variable in the example above is not the actual target, and updating it's attributes will not directly affect the plugin pipeline and be updated in the database (as is the case for the target in Pre Operation Plugins).
      
