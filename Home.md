@@ -4,6 +4,7 @@
 # Features
 * ### DLaB.Xrm Extensions
   * [Coalescing the Target with an Image](../wiki/Coalescing-the-Target-with-an-Image)
+  * [Compare QueryExpressions](../wiki/Compare-Query-Expressions)
 * ### DLaB.Xrm.Plugin
   * [Conditionally Trace Plugin Context via Secure Config](../wiki/Conditionally-Trace-Plugin-Context-via-Secure-Config)
 
