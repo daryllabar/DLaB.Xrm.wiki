@@ -13,7 +13,7 @@ if(new ColumnSetComparer().Equals(cs, columnSet)){
 }
 ```
 
-The calls have been simplified even more so by the IsEqual Extension methods added for ```ColumnSet```, ```FilterExpression```, ```PagingInfo```, and ```QueryExpression```
+The calls have been simplified even more so by the ```IsEqual``` Extension methods added for ```ColumnSet```, ```FilterExpression```, ```PagingInfo```, and ```QueryExpression```
 
 ``` C#
 if(qe1.IsEqual(qe2)){
