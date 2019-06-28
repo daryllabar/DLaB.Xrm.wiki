@@ -1,7 +1,7 @@
 Some exceptions to help simplify some come error scenarios.
 
 ## **EnumCaseUndefinedException\<TEnum\>**
-An exception that is thrown when a switch statement has been defined for an Enum, but the actual value has not been defined as a case.
+An exception that is thrown when a switch statement has been defined for an Enum, but the actual value has not been defined as a case.  This helps safe guard against switch statements that aren't updated when a new value is added to the enum.
 
 ``` C#
 switch (account.AccountCategoryCodeEnum.GetValueOrDefault())
