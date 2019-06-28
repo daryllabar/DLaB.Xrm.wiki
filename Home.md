@@ -7,4 +7,6 @@
   * [Compare QueryExpressions](../wiki/Compare-QueryExpressions)
 * ### DLaB.Xrm.Plugin
   * [Conditionally Trace Plugin Context via Secure Config](../wiki/Conditionally-Trace-Plugin-Context-via-Secure-Config)
+* ### DLaB.Xrm.Exceptions
+  * [Exceptions used by extension methods to declare unexpected situations](../wiki/DLaB.Xrm.Exceptions)
 
