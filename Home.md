@@ -8,7 +8,9 @@
 * ### DLaB.Xrm.Plugin
   * [Conditionally Trace Plugin Context via Secure Config](../Conditionally-Trace-Plugin-Context-via-Secure-Config)
 * ### DLaB.Xrm.Exceptions
-  * [Exceptions used by extension methods to declare unexpected situations](../DLaB.Xrm.Exceptions)
+  * [Exceptions used by extension methods to declare unexpected situations](../wiki/DLaB.Xrm.Exceptions)
+* ### Query Helpers
+  * 
 
 # Old Documentation
 The main part of the library, with code that is applicable anywhere.
