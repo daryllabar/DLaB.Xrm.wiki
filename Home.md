@@ -10,7 +10,7 @@
 * ### DLaB.Xrm.Exceptions
   * [Exceptions used by extension methods to declare unexpected situations](../wiki/DLaB.Xrm.Exceptions)
 * ### Query Helpers
-  * 
+  * [Classes and Extensions for making working with QueryExpressions less tedious](../wiki/Query-Helpers) 
 
 # Old Documentation
 The main part of the library, with code that is applicable anywhere.
