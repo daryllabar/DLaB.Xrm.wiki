@@ -62,3 +62,16 @@ See the [RequirementValidator](#requirementvalidator "Requirement Validator") se
 ```
 
 # [RequirementValidator](../blob/master/DLaB.Xrm.Core/Plugin/RequirementValidator.cs "Requirement Validator file")
+The `RequirementValidator` is used to determine if a the plugin execution context meets the requirements for the registered event.  This can be used with the `RegisteredEventBuilder.WithValidator` to control if the plugin execution should be skipped entirely, or the `RegisteredEventBuilder.WithAssertValidator` to throw an exception if the context fails validation.
+
+The requirement validator has a combination of fluent methods made up of 4 verbs (Contains, Updated, Changed, Cleared), as well as 3 postfix keywords (Any, Null, Nullable).
+**The 4 Verbs:**
+* Contains - Determines if the entity contains all the defined attributes with a (non-null) value, of if the `Entity` overload is, the specified values.
+* Updated - Determines if the target contains the attribute with a (non-null) value, and the value is different than the value in the pre-image.
+* Changed - Same as Updated, but allows nulls
+* Cleared - Same as Updated but must be null
+
+** The 3 Post Fix Keywords:**
+* Any - Only one of the columns must match the requirements.  For example `ContainsAny<Contact>(c => new { c.EmailAddress1, c.EmailAddress2 })` will be considered valid if either the `EmailAddress1` or `EmailAddress2` has a non-null value.
+* Nullable - Used in conjunction with Contains to allow for null values to be considered valid
+* Null -  Used in conjunction with Contains to only allow for null values to be considered valid
