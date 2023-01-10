@@ -1,7 +1,7 @@
 # [DLaBGenericPluginBase\<T\>.CreateEvents](../blob/master/DLaB.Xrm.Core/Plugin/DLaBGenericPluginBase.cs#L45 "Generic Plugin Base Create Events") 
 Implement this abstract method in your plugin class to be able to specify when your plugin should run, what columns are required, and based on the context, what method of the plugin should be executed.
 
-# [RegisteredEventBuilder](DLaB.Xrm.Core/Plugin/RegisteredEventBuilder.cs "Registered Event Builder")
+# [RegisteredEventBuilder](../blob/master/DLaB.Xrm.Core/Plugin/RegisteredEventBuilder.cs "Registered Event Builder")
 The RegisteredEventBuilder class is used to define RegisteredEvent(s) the plugin will execute for.  Here is an example usage:
 
 ```C#
@@ -61,4 +61,4 @@ See the RequirementValidator page for more information on defining a validator.
         "Name and Email address are required to notify admin of email router access approval!")
 ```
 
-# [RequirementValidator](DLaB.Xrm.Core/Plugin/RequirementValidator.cs "Requirement Validator file")
+# [RequirementValidator](../blob/master/DLaB.Xrm.Core/Plugin/RequirementValidator.cs "Requirement Validator file")
