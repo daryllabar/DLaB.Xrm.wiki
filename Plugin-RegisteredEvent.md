@@ -60,3 +60,5 @@ See the RequirementValidator page for more information on defining a validator.
     .Contains<Contact>(ContextEntity.CoalesceTargetPreImage, c => new { c.FullName, c.EmailAddress1 }),
         "Name and Email address are required to notify admin of email router access approval!")
 ```
+
+# [RequirementValidator](DLaB.Xrm.Core/Plugin/RequirementValidator.cs "Requirement Validator file")
