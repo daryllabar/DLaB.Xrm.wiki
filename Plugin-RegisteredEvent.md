@@ -52,7 +52,7 @@ return new RegisteredEventBuilder(PipelineStage.PreOperation, MessageType.Create
 ```
 **Note:** Only one `RequirementValidator` can be defined per `RegisteredEvent`.
 
-See the RequirementValidator page for more information on defining a validator.
+See the [RequirementValidator](#requirementvalidator "Requirement Validator") section for more information on defining a validator.
 ***
 **WithAssertValidator** - Defines a requirement that if not true, will cause an exception to be thrown.  This is optional, and if no assert validator is defined, no exception will be thrown.  Assert validators will only be evaluated after the standard validator (if present) has passed validation,  In this example, if the Target (coalesced with the pre-image) does not contain a non-null value for `fullname` and `emailaddress` an `InvalidPluginExecutionException` will be thrown with the message "_Name and Email address are required to notify admin of email router access approval!_":
 ```C#
