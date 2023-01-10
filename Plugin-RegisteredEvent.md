@@ -1,4 +1,4 @@
-# DLaBGenericPluginBase<T>.CreateEvents
+# [DLaBGenericPluginBase\<T\>.CreateEvents](DLaB.Xrm.Core/Plugin/DLaBGenericPluginBase.cs#L45 "Generic Plugin Base Create Events") 
 Implement this abstract method in your plugin class to be able to specify when your plugin should run, what columns are required, and based on the context, what method of the plugin should be executed.
 
 # [RegisteredEventBuilder](DLaB.Xrm.Core/Plugin/RegisteredEventBuilder.cs "Registered Event Builder")
