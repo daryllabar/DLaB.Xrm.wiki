@@ -1,4 +1,4 @@
-The [ReadOnlyCachedService ](../blob/master/DLaB.Xrm.Core/ReadOnlyCachedService.cs)is an IOrganizationService wrapper that caches Retrieve and RetrieveMultiple requests, and uses the result from the cache until they are invalidated (defaults to 2 hours).  This is designed to be used when dealing with data that very rarely changes, like a retrieving a product, or a system user, or the roles of a system user.
+The [ReadOnlyCachedService ](../blob/master/DLaB.Xrm.Core/ReadOnlyCachedService.cs)is an IOrganizationService wrapper that caches Retrieve and RetrieveMultiple requests, and uses the result from the cache until they are invalidated (defaults to 2 hours).  This is designed to be used when dealing with data that very rarely changes, like, retrieving app settings, or a product, or a system user, or the roles of a system user.
 
 **Things to Note:**
 * The caching is performed by converting the given query to a string and using it as a key to determine if the results already exist in the cache, and if not it executes the query and stores the results in the cache.
@@ -10,3 +10,4 @@ The [ReadOnlyCachedService ](../blob/master/DLaB.Xrm.Core/ReadOnlyCachedService.
   * Specify a different expiration time by overriding the `GetExpirationTime()` method
   * Specifying a different method of determining a key by overriding the `GetKey()` method.
 * Since an in memory cache is used, the results of the cache are cloned to ensure the cache itself can't be altered.
+* If used in a plugin, each plugin registration on each webserver will have it's own domain.  Therefore it may take some time before every possible domain has been cached.  Also this makes it difficult to clear the cache if you need to.  I believe adding a secure config or un-secure config setting will cause a new instance of the plugin to be created and therefore a new domain as well, but that is all undocumented, and could be 100% wrong or subject to change.
