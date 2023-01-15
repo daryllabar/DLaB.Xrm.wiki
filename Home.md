@@ -12,6 +12,8 @@
   * [Exceptions used by extension methods to declare unexpected situations](DLaB.Xrm.Exceptions)
 * ### Query Helpers
   * [Classes and Extensions for making working with QueryExpressions less tedious](Query-Helpers) 
+* ### Other
+  * [Read Only Cached Service for high read queries](Read-Only-Cached-Service)
 
 # Old Documentation
 The main part of the library, with code that is applicable anywhere.
