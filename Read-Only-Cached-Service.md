@@ -11,3 +11,6 @@ The [ReadOnlyCachedService ](../blob/master/DLaB.Xrm.Core/ReadOnlyCachedService.
   * Specifying a different method of determining a key by overriding the `GetKey()` method.
 * Since an in memory cache is used, the results of the cache are cloned to ensure the cache itself can't be altered.
 * If used in a plugin, each plugin registration on each webserver will have it's own domain.  Therefore it may take some time before every possible domain has been cached.  Also this makes it difficult to clear the cache if you need to.  I believe adding a secure config or un-secure config setting will cause a new instance of the plugin to be created and therefore a new domain as well, but that is all undocumented, and could be 100% wrong or subject to change.
+
+Here is an example from the test method:
+![image](https://user-images.githubusercontent.com/9728423/212563350-7bc954c3-44be-4c8a-8521-91529cc50748.png)
