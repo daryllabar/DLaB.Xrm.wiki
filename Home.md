@@ -3,15 +3,15 @@
 
 # Features
 * ### DLaB.Xrm Extensions
-  * [Coalescing the Target with an Image](../Coalescing-the-Target-with-an-Image)
-  * [Compare QueryExpressions](../Compare-QueryExpressions)
+  * [Coalescing the Target with an Image](Coalescing-the-Target-with-an-Image)
+  * [Compare QueryExpressions](Compare-QueryExpressions)
 * ### DLaB.Xrm.Plugin
-  * [Conditionally Trace Plugin Context via Secure Config](../Conditionally-Trace-Plugin-Context-via-Secure-Config)
-  * [Declaratively define the plugin event(s) that the plugin should execute against](../Plugin-RegisteredEvent)
+  * [Conditionally Trace Plugin Context via Secure Config](Conditionally-Trace-Plugin-Context-via-Secure-Config)
+  * [Declaratively define the plugin event(s) that the plugin should execute against](Plugin-RegisteredEvent)
 * ### DLaB.Xrm.Exceptions
-  * [Exceptions used by extension methods to declare unexpected situations](../wiki/DLaB.Xrm.Exceptions)
+  * [Exceptions used by extension methods to declare unexpected situations](DLaB.Xrm.Exceptions)
 * ### Query Helpers
-  * [Classes and Extensions for making working with QueryExpressions less tedious](../wiki/Query-Helpers) 
+  * [Classes and Extensions for making working with QueryExpressions less tedious](Query-Helpers) 
 
 # Old Documentation
 The main part of the library, with code that is applicable anywhere.
