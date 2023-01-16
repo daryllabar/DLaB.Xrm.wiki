@@ -12,6 +12,7 @@ protected override IEnumerable<RegisteredEvent> CreateEvents()
         .WithExecuteAction(OnUserEmailRouterAccessApproved)
         .WithValidator(new RequirementValidator()
             .Updated(new SystemUser { EmailRouterAccessApproval = SystemUser_EmailRouterAccessApproval.Approved }))
+
         .WithAssertValidator(new RequirementValidator()
             .Contains<Contact>(ContextEntity.CoalesceTargetPreImage, c => new { c.FullName, c.EmailAddress1 }),
                 "Name and Email address are required to notify admin of email router access approval!")
