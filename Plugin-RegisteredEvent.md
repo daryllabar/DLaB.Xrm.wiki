@@ -77,3 +77,6 @@ The requirement validator has a combination of fluent methods made up of 6 verbs
 
 **Post Fix Any:**
 * Any - Only one of the columns must match the requirements.  For example `ContainsAny<Contact>(c => new { c.EmailAddress1, c.EmailAddress2 })` will be considered valid if either the `EmailAddress1` or `EmailAddress2` has a non-null value.
+
+**PreImage WARNING!**
+PreImages do not return an attribute in the collection if the attribute is null.  Therefore, any requirement for the PreImage or the CoalesceTargetPreImage being null or nullable will be considered valid if the column is not in the `Entity.Attributes` collection.  This should not be an issue if the PreImage includes the null or nullable column, but if the PreImage registration does not include the column, then this will result in false validations.
