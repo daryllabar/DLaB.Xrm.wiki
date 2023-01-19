@@ -68,7 +68,7 @@ The `RequirementValidator` is used to determine if a the plugin execution contex
 The requirement validator has a combination of fluent methods made up of 6 verbs (Contains, ContainsNullable, ContainsNull, Updated, Changed, Cleared), as well as an optional postfix "Any".
 
 **The 6 Verbs:**
-* Contains - Determines if the entity contains all the defined attributes with a (non-null) value, of if the `Entity` overload is, the specified values.
+* Contains - Determines if the entity contains all the defined attributes with a (non-null) value, or if the `Entity` overload is used, the specified values.
 * ContainsNullable - Same as Contains, but allows null values.
 * ContainsNull - Same as Contains, but values must be null.
 * Updated - Determines if the target contains the attribute with a (non-null) value, and the value is different than the value in the pre-image.
