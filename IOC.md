@@ -148,7 +148,7 @@ container.AddScoped<IDependOnA, DependOnA>()
 // Order of registrations does not matter.
 ```
 
-6. **Default Type Registrations** Type registrations should be defined in the `IIocContainerExtensions` class located in the PluginsEBTOnline.IIocContainer.cs file (just "go-to-definition" on the `IIocContainer` type, and you'll find the correct file) unless it is specific to a specific plugin, in which case the plugin should override the `RegisterServices` method, call `base.RegisterServices()`, and then register any plugin specific registrations required.
+6. **Default Type Registrations** It is encouraged to define type registrations an an extension class to make them easier to find and utilize, unless it is specific to a specific plugin, in which case the plugin should override the `RegisterServices` method, call `base.RegisterServices()`, and then register any plugin specific registrations required.
 
 ## Making a Class Constructor IOC Friendly
 In order to allow a class to be correctly created by the IOC Container, every argument type of the constructor must be uniquely defined.  This results in the following common steps to make class constructors IOC friendly:
@@ -160,7 +160,7 @@ public ExamplePluginRunner(IServiceProvider serviceProvider, string unsecureConf
 // GOOD: The ConfigWrapper explicitly defines what strings it expects
 public ExamplePluginRunner(IServiceProvider serviceProvider, ConfigWrapper config)
 
-// The creation of this is defined in the plugin base since that is where the config settings are populated:
+// The creation of this should defined in the plugin base since that is where the config settings are populated:
 container.AddSingleton(new ConfigWrapper {
         UnsecureConfig = UnsecureConfig,
         SecureConfig = SecureConfig
@@ -176,10 +176,6 @@ public ExampleBL(IOrganizationService service)
 // GOOD:
 public ExampleBL(IOrganizationServicesWrapper services)
 
-// The creation of this is defined in the IIocContainer RegisterDefaults extension method, where 
-//   it first defined that an IOrganizationService will be based on the initiating user,
-//   and second defines how the admin service and ReadOnlyCachedService should be created:
-
 // IOrganizationService
 container.AddScoped(s =>
 {
@@ -194,12 +190,7 @@ container.AddScoped(s =>
     var admin = new Lazy<IOrganizationService>(() =>
     {
         var factory = s.Get<IOrganizationServiceFactory>();
-        var service = s.Get<IOrganizationService>();
-        var configValue = Utility.GetConfigurationValue(service, "WIC_IMPERSONATING_USER");
-
-        return factory.CreateOrganizationService(string.IsNullOrEmpty(configValue)
-            ? null
-            : (Guid?)Guid.Parse(configValue));
+        return = s.Get<IOrganizationService>();
     });
 
     return new OrganizationServicesWrapper(
@@ -207,16 +198,4 @@ container.AddScoped(s =>
         admin,
         new Lazy<IReadOnlyCachedService>(() => new ReadOnlyCachedService(admin.Value)));
 })
-```
-
-3. Remove any Guids, also replace plugin context specific Guids with ContextIds
-```CS
-// BAD: The IOC Container can't tell what Guid is expected to be created and passed in
-public ExampleBL(Guid initiatingUserId)
-
-// GOOD: 
-public ExampleBL(ContextIds contextIds)
-
-// The creation of ContextIds is defined in the IIocContainer RegisterDefaults extension method
-container.AddScoped(s => new ContextIds(s.Get<IExecutionContext>()))
 ```
