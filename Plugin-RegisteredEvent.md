@@ -71,7 +71,7 @@ The requirement validator has a combination of fluent methods made up of 6 verbs
 * Contains - Determines if the entity contains all the defined attributes with a (non-null) value, or if the `Entity` overload is used, the specified values.
 * ContainsNullable - Same as Contains, but allows null values.
 * ContainsNull - Same as Contains, but values must be null.
-* Updated - Determines if the target contains the attribute with a (non-null) value, and the value is different than the value in the pre-image.
+* Updated - Determines if the target contains the attribute with a (non-null) value, and the value is different than the value in the pre-image or, if the target contains a particular value for the attribute.
 * Changed - Same as Updated, but allows null values.
 * Cleared - Same as Updated, but values must be null.
 
