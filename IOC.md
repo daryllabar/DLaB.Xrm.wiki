@@ -141,7 +141,7 @@ public class DependOnA : IDependOnA {
 }
 
 container.AddScoped<IAmA, A>()
-    .AddScoped<IDependOnA>();
+    .AddScoped<IDependOnA, DependOnA>();
 // or
 container.AddScoped<IDependOnA, DependOnA>()
     .AddScoped<IAmA, A>();
