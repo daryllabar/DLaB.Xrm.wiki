@@ -11,7 +11,7 @@
   * [Conditionally Trace Plugin Context via Secure Config](Conditionally-Trace-Plugin-Context-via-Secure-Config)
   * [Declaratively define the plugin event(s) that the plugin should execute against](Plugin-RegisteredEvent)
 * ### DLaB.Xrm.Ioc
-  * [Inversion of Control Framework with similar interface to .Net Core Dependency Framework, but optimized for plugin development.](DLaB.Xrm.IOC)
+  * [Inversion of Control Framework with similar interface to .Net Core Dependency Framework, but optimized for plugin development.](IOC)
 * ### Query Helpers
   * [Classes and Extensions for making working with QueryExpressions less tedious](Query-Helpers) 
 * ### Other
