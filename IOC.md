@@ -148,7 +148,7 @@ container.AddScoped<IDependOnA, DependOnA>()
 // Order of registrations does not matter.
 ```
 
-6. **Default Type Registrations** It is encouraged to define type registrations an an extension class to make them easier to find and utilize, unless it is specific to a specific plugin, in which case the plugin should override the `RegisterServices` method, call `base.RegisterServices()`, and then register any plugin specific registrations required.
+6. **Default Type Registrations** It is encouraged to define type registrations in an extension class to make them easier to find and utilize, unless it is specific to a specific plugin, in which case the plugin should override the `RegisterServices` method, call `base.RegisterServices()`, and then register any plugin specific registrations required.
 
 ## Making a Class Constructor IOC Friendly
 In order to allow a class to be correctly created by the IOC Container, every argument type of the constructor must be uniquely defined.  This results in the following common steps to make class constructors IOC friendly:
