@@ -5,11 +5,13 @@
 * ### DLaB.Xrm Extensions
   * [Coalescing the Target with an Image](Coalescing-the-Target-with-an-Image)
   * [Compare QueryExpressions](Compare-QueryExpressions)
+* ### DLaB.Xrm.Exceptions
+  * [Exceptions used by extension methods to declare unexpected situations](DLaB.Xrm.Exceptions)
 * ### DLaB.Xrm.Plugin
   * [Conditionally Trace Plugin Context via Secure Config](Conditionally-Trace-Plugin-Context-via-Secure-Config)
   * [Declaratively define the plugin event(s) that the plugin should execute against](Plugin-RegisteredEvent)
-* ### DLaB.Xrm.Exceptions
-  * [Exceptions used by extension methods to declare unexpected situations](DLaB.Xrm.Exceptions)
+* ### DLaB.Xrm.Ioc
+  * [Inversion of Control Framework with similar interface to .Net Core Dependency Framework, but optimized for plugin development.](DLaB.Xrm.IOC)
 * ### Query Helpers
   * [Classes and Extensions for making working with QueryExpressions less tedious](Query-Helpers) 
 * ### Other
