@@ -74,7 +74,7 @@ public class HolidayEnforcerV3_Ioc: IPlugin
             // Please Note, this isn't thread safe and is handled correctly in the DlaB.Xrm.DLaBGenericPluginBase
             // For simplicity the threadsaftey is skipped here.
             Container = new IocContainer();
-            RegisterServices(Container);
+            Container.RegisterDefaults();
         }
 
         serviceProvider = Container.BuildServiceProvider(serviceProvider);
@@ -85,11 +85,6 @@ public class HolidayEnforcerV3_Ioc: IPlugin
         {
             throw new InvalidPluginExecutionException("It's a holiday.  Stop working!");
         }
-    }
-
-    public void RegisterServices(IIocContainer container)
-    {
-        container.RegisterDefaults();
     }
 }
 
