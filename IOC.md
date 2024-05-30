@@ -92,14 +92,13 @@ public static class IIocContainerExtensions {
 
     public static IIocContainer RegisterDefaults(this IIocContainer container)
     {
-        container?.AddScoped<IOrganizationService>(s =>
+        return container?.AddScoped<IOrganizationService>(s =>
         {
             var context = s.Get<IPluginExecutionContext>();
             var factory = s.Get<IOrganizationServiceFactory>();
             return factory.CreateOrganizationService(context.InitiatingUserId);
         })
         .AddScoped<ITimeProvider, TimeProvider>();
-        return container;
     }
 }
 ```
