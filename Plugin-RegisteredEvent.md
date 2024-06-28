@@ -65,9 +65,9 @@ See the [RequirementValidator](#requirementvalidator "Requirement Validator") se
 # [RequirementValidator](../blob/master/DLaB.Xrm.Core/Plugin/RequirementValidator.cs "Requirement Validator file")
 The `RequirementValidator` is used to determine if a the plugin execution context meets the requirements for the registered event.  This can be used with the `RegisteredEventBuilder.WithValidator` to control if the plugin execution should be skipped entirely, or the `RegisteredEventBuilder.WithAssertValidator` to throw an exception if the context fails validation.
 
-The requirement validator has a combination of fluent methods made up of 6 verbs (Contains, ContainsNullable, ContainsNull, Updated, Changed, Cleared), as well as an optional postfix "Any".
+The requirement validator has a combination of fluent methods made up of 8 verbs (Contains, ContainsNullable, ContainsNull, Missing, MissingOrNull, Updated, Changed, Cleared), as well as an optional postfix "Any".
 
-**The 6 Verbs:**
+**The 8 Verbs:**
 * Contains - Determines if the entity contains all the defined attributes with a (non-null) value, or if the `Entity` overload is used, the specified values.
 * ContainsNullable - Same as Contains, but allows null values.
 * ContainsNull - Same as Contains, but values must be null.
