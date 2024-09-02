@@ -11,6 +11,7 @@
   * [Conditionally Trace Plugin Context via Secure Config](Conditionally-Trace-Plugin-Context-via-Secure-Config)
   * [Declaratively define the plugin event(s) that the plugin should execute against](Plugin-RegisteredEvent)
   * [Declaratively define when the plugin execution should be skipped or enforce the state of the target](Plugin-RegisteredEvent#requirementvalidator)
+  * [Define Ioc registrations in Plugins](IOC-Usage-Within-Plugins)
 * ### DLaB.Xrm.Ioc
   * [Inversion of Control Framework with similar interface to .Net Core Dependency Framework, but optimized for plugin development.](IOC)
 * ### Query Helpers
