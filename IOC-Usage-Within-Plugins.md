@@ -16,6 +16,8 @@ This allows for defining different registrations per plugin assembly, or having 
 
 # Overriding Registrations for Testing
 When testing plugins, there are two simple ways to add registrations.
-1. Utilize the [DLaBGenericPluginBase.Container](https://github.com/daryllabar/DLaB.Xrm/blob/2a814f75543c448c63c87411be93a0be1b9ba7d4/DLaB.Xrm.Core/Plugin/DLaBGenericPluginBase.cs#L54) Property
+1. Utilize the [DLaBGenericPluginBase.Container](https://github.com/daryllabar/DLaB.Xrm/blob/2a814f75543c448c63c87411be93a0be1b9ba7d4/DLaB.Xrm.Core/Plugin/DLaBGenericPluginBase.cs#L54) property.  
+   This property exposes the Container of the plugin itself, after it has had the [DLaBGenerigPluginBase.RegisterServices](https://github.com/daryllabar/DLaB.Xrm/blob/2a814f75543c448c63c87411be93a0be1b9ba7d4/DLaB.Xrm.Core/Plugin/DLaBGenericPluginBase.cs#L155) method executed, allowing any registration to be overwritten via the standard IocContainer registration methods.
 2. Utilize the [IIocServiceProviderBuilder](https://github.com/daryllabar/DLaB.Xrm/blob/master/DLaB.Xrm.Core/Plugin/IIocServiceProviderBuilder.cs) interface.  
+   This gives complete control over the IServiceProvider utilized by the plugin.  The IServiceProvider passed into the Execute method of the plugin will just need to provide the `IIocServicProviderBuilder` which will return the actual ServiceProvider utilized by the plugin.  In the normal execution of the plugin on the server, the IServiceProvider will return null for this type, and the `Container.BuildServiceProvider` method will be used by default.
 
