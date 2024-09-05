@@ -1,4 +1,4 @@
-The IoC container usage withing the plugins is designed to be flexible, but defaulting to the desired behavior.  The ideal scenario is to have a single place to register all of the services/dependencies, which also allows for individual plugin customization if needed, and simple injection during unit testing.
+The IoC container usage within the plugins is designed to be flexible, but defaulting to the desired behavior.  The ideal scenario is to have a single place to register all of the services/dependencies, which also allows for individual plugin customization if needed, and simple injection during unit testing.
 
 Here are the options when it comes to registering and organizing plugin dependencies.
 
