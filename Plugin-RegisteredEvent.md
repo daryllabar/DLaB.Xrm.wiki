@@ -51,7 +51,8 @@ return new RegisteredEventBuilder(PipelineStage.PreOperation, MessageType.Create
 .WithValidator(new RequirementValidator()
     .Updated(new SystemUser { EmailRouterAccessApproval = SystemUser_EmailRouterAccessApproval.Approved }))
 ```
-**Note:** Only one `RequirementValidator` can be defined per `RegisteredEvent`.
+> [!NOTE]
+> Only one `RequirementValidator` can be defined per `RegisteredEvent`.
 
 See the [RequirementValidator](#requirementvalidator "Requirement Validator") section for more information on defining a validator.
 ***
