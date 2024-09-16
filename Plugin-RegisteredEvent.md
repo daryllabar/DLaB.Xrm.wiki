@@ -77,8 +77,12 @@ The requirement validator has a combination of fluent methods made up of 8 verbs
 * Changed - Same as Updated, but allows null values.
 * Cleared - Same as Updated, but values must be null.
 
+> [!IMPORTANT]
+> Since setting a string value to the empty string (or white spaces) will result in the column being updated to null in the database, columns that have empty string values will be treated as null.
+
+
 **Post Fix Any:**
 * Any - Only one of the columns must match the requirements.  For example `ContainsAny<Contact>(ContextEntity.Target, c => new { c.EMailAddress1, c.EMailAddress2 })` will be considered valid if the target has a non-null value for either `EMailAddress1` or `EMailAddress2`.
 
-**PreImage WARNING!**
-PreImages do not return an attribute in the collection if the attribute is null.  Therefore, any requirement for the PreImage or the CoalesceTargetPreImage being null, nullable, or have a specific value which happens to be null, will be considered valid if the column is not in the `Entity.Attributes` collection.  This should not be an issue if the PreImage includes the null or nullable column, but if the PreImage registration does not include the column, then this will result in false validations.
+> [!WARNING]
+> PreImages do not return an attribute in the collection if the attribute is null.  Therefore, any requirement for the PreImage or the CoalesceTargetPreImage being null, nullable, or have a specific value which happens to be null, will be considered valid if the column is not in the `Entity.Attributes` collection.  This should not be an issue if the PreImage includes the null or nullable column, but if the PreImage registration does not include the column, then this will result in false validations.
