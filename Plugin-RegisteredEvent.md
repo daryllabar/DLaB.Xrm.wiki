@@ -74,6 +74,7 @@ The requirement validator has a combination of fluent methods made up of 8 verbs
 * ContainsNull - Same as Contains, but values must be null.
 * Missing - Requires all columns are not present in the entity's Attributes collection.
 * MissingOrNull - Requires all columns are not present in the entity's Attributes collection, or if they are present, the are null.
+* Not - Requires exact list of specific values to not be present.
 * Updated - Determines if the target contains the attribute with a (non-null) value, and the value is different than the value in the pre-image or, if the target contains a particular value for the attribute.
 * Changed - Same as Updated, but allows null values.
 * Cleared - Same as Updated, but values must be null.
