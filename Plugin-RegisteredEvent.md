@@ -88,3 +88,32 @@ The requirement validator has a combination of fluent methods made up of 8 verbs
 
 > [!WARNING]
 > PreImages do not return an attribute in the collection if the attribute is null.  Therefore, any requirement for the PreImage or the CoalesceTargetPreImage being null, nullable, or have a specific value which happens to be null, will be considered valid if the column is not in the `Entity.Attributes` collection.  This should not be an issue if the PreImage includes the null or nullable column, but if the PreImage registration does not include the column, then this will result in false validations.
+
+**Requirement Validator Example**
+The [unit testing for the Requirement Validator](https://github.com/daryllabar/DLaB.Xrm/blob/de447594708c074d49a25306cbff7eceecb654fe/DLaB.Xrm.Tests.Core/RequirementValidatorComparisonTests.cs#L34) does a good job of describing the expected results of different calls using an entity with two columns, A and B, in various states (missing from the attributes collection or in the collection but null or empty or populated)
+
+``` cs
+private static readonly Dictionary<string, Expected> IsValidByFunction = new () {
+    
+    //                                                               <******** A Null *********>      <******** A Empty ********>      <********** A ***********>       <********* No A **********> 
+    //                                                               ANull  AnBn   AnBe   ANullB      AEmpty AeBn   AeBe   AeB         A      ABNull ABe    AB          None   BNull  BEmpty B
+    { nameof(RequirementValidator.Changed),             new Expected(false, true,  true,  true,  /**/ false, true,  true,  true,  /**/ false, true,  true,  true,  /**/ false, false, false, false) },
+    { nameof(RequirementValidator.ChangedAny),          new Expected(true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ false, true,  true,  true ) },
+    { nameof(RequirementValidator.Cleared),             new Expected(false, true,  true,  false, /**/ false, true,  true,  false, /**/ false, false, false, false, /**/ false, false, false, false) },
+    { nameof(RequirementValidator.ClearedAny),          new Expected(true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ false, true,  true,  false, /**/ false, true,  true,  false) },
+    { nameof(RequirementValidator.Contains),            new Expected(false, false, false, false, /**/ false, false, false, false, /**/ false, false, false, true,  /**/ false, false, false, false) },
+    { nameof(RequirementValidator.ContainsAny),         new Expected(false, false, false, true,  /**/ false, false, false, true,  /**/ true,  true,  true,  true,  /**/ false, false, false, true ) },
+    { nameof(RequirementValidator.ContainsAnyNull),     new Expected(true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ false, true,  true,  false, /**/ false, true,  true,  false) },
+    { nameof(RequirementValidator.ContainsAnyNullable), new Expected(true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ false, true,  true,  true ) },
+    { nameof(RequirementValidator.ContainsNull),        new Expected(false, true,  true,  false, /**/ false, true,  true,  false, /**/ false, false, false, false, /**/ false, false, false, false) },
+    { nameof(RequirementValidator.ContainsNullable),    new Expected(false, true,  true,  true,  /**/ false, true,  true,  true,  /**/ false, true,  true,  true,  /**/ false, false, false, false) },
+    { nameof(RequirementValidator.Missing),             new Expected(false, false, false, false, /**/ false, false, false, false, /**/ false, false, false, false, /**/ true,  false, false, false) },
+    { nameof(RequirementValidator.MissingAny),          new Expected(true,  false, false, false, /**/ true,  false, false, false, /**/ true,  false, false, false, /**/ true,  true,  true,  true ) },
+    { nameof(RequirementValidator.MissingOrNull),       new Expected(true,  true,  true,  false, /**/ true,  true,  true,  false, /**/ false, false, false, false, /**/ true,  true,  true,  false) },
+    { nameof(RequirementValidator.MissingOrNullAny),    new Expected(true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ true,  true,  true,  false, /**/ true,  true,  true,  true ) },
+    { nameof(RequirementValidator.Not),                 new Expected(true,  true,  true,  true,  /**/ true,  true,  true,  true,  /**/ true,  true,  true,  false, /**/ true,  true,  true,  true ) },
+    { nameof(RequirementValidator.NotAny),              new Expected(true,  true,  true,  false, /**/ true,  true,  true,  false, /**/ false, false, false, false, /**/ true,  true,  true,  false) },
+    { nameof(RequirementValidator.Updated),             new Expected(false, false, false, false, /**/ false, false, false, false, /**/ false, false, false, true,  /**/ false, false, false, false) },
+    { nameof(RequirementValidator.UpdatedAny),          new Expected(false, false, false, true,  /**/ false, false, false, true,  /**/ true,  true,  true,  true,  /**/ false, false, false, true ) },
+};
+```
