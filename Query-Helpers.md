@@ -86,3 +86,6 @@ var orFilter = queryExpression.Criteria.AddFilter(LogicalOperator.Or);
 orFilter.AddCondition("firstname", ConditionOperator.Equal, "Bill");
 orFilter.AddCondition("firstname", ConditionOperator.Equal, "William");
 ```
+
+> [!NOTE]  
+> The `LogicalOpertor.And` is only needed in the context of splitting up conditions that should be and-ed from the or conditions.  Ending a `Where` expression with a `LogicalOpertor.And` or having two `LogicalOpertor.And`s without a `LogicalOpertor.Or` separating them will result in a runtime error.  It may be easier to think of it as an open parenthesis that most contain an or, and closes at the very end of the expression, rather than strictly and-ing the statement above with the statement below.
