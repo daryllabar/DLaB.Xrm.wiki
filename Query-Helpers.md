@@ -29,6 +29,10 @@ queryExpression.Where(
     "firstname", "Bill",
     new ConditionExpression("lastname", ConditionOperator.IsNotNull)
 );
+
+// Equivalent SDK Query
+queryExpression.Criteria.AddCondition("firstname", ConditionOperator.Equal, "Bill");
+queryExpression.Criteria.AddCondition("lastname", ConditionOperator.NotNull);
 ```
 
 ### LogicalOperator
@@ -38,6 +42,11 @@ queryExpression.Where(
     "firstname", "Bill",
     LogicalOperator.Or,
     "firstname", "William");
+
+// Equivalent SDK Query
+var orFilter = queryExpression.Criteria.AddFilter(LogicalOperator.Or);
+orFilter.AddCondition("firstname", ConditionOperator.Equal, "Bill");
+orFilter.AddCondition("firstname", ConditionOperator.Equal, "William");
 ```
 
 Also allows for combining multiple Or statements
@@ -49,6 +58,15 @@ queryExpression.Where(
     LogicalOperator.Or,
     "firstname", "William",
     "lastname", "Smith");
+
+// Equivalent SDK Query
+var orFilter = queryExpression.Criteria.AddFilter(LogicalOperator.Or);
+var filter1 = orFilter.AddFilter(LogicalOperator.And);
+filter1.AddCondition("firstname", ConditionOperator.Equal, "Bill");
+filter1.AddCondition("lastname", ConditionOperator.Equal, "Smith");
+var filter2 = orFilter.AddFilter(LogicalOperator.And);
+filter2.AddCondition("firstname", ConditionOperator.Equal, "William");
+filter2.AddCondition("lastname", ConditionOperator.Equal, "Smith");
 ```
 
 As well as And and Or
@@ -61,4 +79,10 @@ queryExpression.Where(
     "firstname", "Bill",
     LogicalOperator.Or,
     "firstname", "William");
+
+// Equivalent SDK Query
+queryExpression.Criteria.AddCondition("lastname", ConditionOperator.Equal, "Smith");
+var orFilter = queryExpression.Criteria.AddFilter(LogicalOperator.Or);
+orFilter.AddCondition("firstname", ConditionOperator.Equal, "Bill");
+orFilter.AddCondition("firstname", ConditionOperator.Equal, "William");
 ```
