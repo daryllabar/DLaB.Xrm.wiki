@@ -27,6 +27,10 @@ and here is a line-by-line breakdown of what it means:
 ```C#
 new RegisteredEventBuilder(PipelineStage.PreOperation, MessageType.Create, MessageType.Update)
 ```
+
+> [!NOTE]
+> This can be used with Custom APIs as well, but should use the PipelineStage.MainOperation.
+
 ***
 **ForEntities<T>** - This will limit the plugin to run only run if the registered table is `Contact`.  Any other execution of the plugin for a different table will cause the `DLaBGenericPluginBase` to throw an exception.  This is optional, and if no table/entity is defined, the plugin can be run with any table type:
 
